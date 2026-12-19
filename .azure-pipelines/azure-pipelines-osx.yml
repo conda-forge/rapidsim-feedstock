@@ -5,80 +5,80 @@
 jobs:
 - job: osx
   pool:
-    vmImage: $(VMIMAGE)
+    vmImage: $(vm_image)
   strategy:
     matrix:
-      osx_64_root_base6.36.14:
-        CONFIG: osx_64_root_base6.36.14
-        UPLOAD_PACKAGES: 'True'
-        VMIMAGE: macOS-15
-        build_workspace_dir: ~/miniforge3/conda-bld
-        free_disk_space: skip
-        pagefile_size: 0
-        resize_partitions: false
-        store_build_artifacts: true
-        tools_install_dir: ~/miniforge3
-        CONFIG_SHORT: osx_64_root_base6.36.14
       osx_64_root_base6.38.6:
         CONFIG: osx_64_root_base6.38.6
         UPLOAD_PACKAGES: 'True'
-        VMIMAGE: macOS-15
         build_workspace_dir: ~/miniforge3/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
         store_build_artifacts: true
         tools_install_dir: ~/miniforge3
+        vm_image: macOS-15
         CONFIG_SHORT: osx_64_root_base6.38.6
-      osx_64_root_base6.40.4:
-        CONFIG: osx_64_root_base6.40.4
+      osx_64_root_base6.40.6:
+        CONFIG: osx_64_root_base6.40.6
         UPLOAD_PACKAGES: 'True'
-        VMIMAGE: macOS-15
         build_workspace_dir: ~/miniforge3/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
         store_build_artifacts: true
         tools_install_dir: ~/miniforge3
-        CONFIG_SHORT: osx_64_root_base6.40.4
-      osx_arm64_root_base6.36.14:
-        CONFIG: osx_arm64_root_base6.36.14
+        vm_image: macOS-15
+        CONFIG_SHORT: osx_64_root_base6.40.6
+      osx_64_root_base6.42.2:
+        CONFIG: osx_64_root_base6.42.2
         UPLOAD_PACKAGES: 'True'
-        VMIMAGE: macOS-15-arm64
         build_workspace_dir: ~/miniforge3/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
         store_build_artifacts: true
         tools_install_dir: ~/miniforge3
-        CONFIG_SHORT: osx_arm64_root_base6.36.14
+        vm_image: macOS-15
+        CONFIG_SHORT: osx_64_root_base6.42.2
       osx_arm64_root_base6.38.6:
         CONFIG: osx_arm64_root_base6.38.6
         UPLOAD_PACKAGES: 'True'
-        VMIMAGE: macOS-15-arm64
         build_workspace_dir: ~/miniforge3/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
         store_build_artifacts: true
         tools_install_dir: ~/miniforge3
+        vm_image: macOS-15-arm64
         CONFIG_SHORT: osx_arm64_root_base6.38.6
-      osx_arm64_root_base6.40.4:
-        CONFIG: osx_arm64_root_base6.40.4
+      osx_arm64_root_base6.40.6:
+        CONFIG: osx_arm64_root_base6.40.6
         UPLOAD_PACKAGES: 'True'
-        VMIMAGE: macOS-15-arm64
         build_workspace_dir: ~/miniforge3/conda-bld
         free_disk_space: skip
         pagefile_size: 0
         resize_partitions: false
         store_build_artifacts: true
         tools_install_dir: ~/miniforge3
-        CONFIG_SHORT: osx_arm64_root_base6.40.4
+        vm_image: macOS-15-arm64
+        CONFIG_SHORT: osx_arm64_root_base6.40.6
+      osx_arm64_root_base6.42.2:
+        CONFIG: osx_arm64_root_base6.42.2
+        UPLOAD_PACKAGES: 'True'
+        build_workspace_dir: ~/miniforge3/conda-bld
+        free_disk_space: skip
+        pagefile_size: 0
+        resize_partitions: false
+        store_build_artifacts: true
+        tools_install_dir: ~/miniforge3
+        vm_image: macOS-15-arm64
+        CONFIG_SHORT: osx_arm64_root_base6.42.2
   timeoutInMinutes: 360
-  variables: {}
+  variables:
+  - group: anaconda-org
 
   steps:
-  # TODO: Fast finish on azure pipelines?
   - script: |
       export CI=azure
       export CONDA_BLD_PATH=$(build_workspace_dir)
