@@ -1,0 +1,25 @@
+From ef8bc7249deee5c15d1816637766d584f3ebc6fd Mon Sep 17 00:00:00 2001
+From: Chris Burr <christopher.burr@cern.ch>
+Date: Sat, 19 Dec 2026 18:29:04 +0100
+Subject: [PATCH] fix: drop EvtPatches.hh include removed in EvtGen 3.1
+
+EvtGen 3.1 no longer ships EvtGenBase/EvtPatches.hh. RapidSim does not use anything it defined (only the _unused macro and a SunCC clock_t workaround), so the include can simply be removed. This also builds against older EvtGen releases.
+---
+ src/RapidExternalEvtGen.cc | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/src/RapidExternalEvtGen.cc b/src/RapidExternalEvtGen.cc
+index 63405c1..3d18664 100644
+--- a/src/RapidExternalEvtGen.cc
++++ b/src/RapidExternalEvtGen.cc
+@@ -14,7 +14,6 @@
+ #include "EvtGenBase/EvtDecayBase.hh"
+ #include "EvtGenBase/EvtParticle.hh"
+ #include "EvtGenBase/EvtParticleFactory.hh"
+-#include "EvtGenBase/EvtPatches.hh"
+ #include "EvtGenBase/EvtPDL.hh"
+ #include "EvtGenBase/EvtMTRandomEngine.hh"
+ 
+-- 
+2.55.0
+

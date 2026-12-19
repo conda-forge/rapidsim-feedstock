@@ -18,9 +18,11 @@ source:
     - 0004-Changed-minimum-required-version-to-3.5-because-of-d.patch
     - 0005-Use-EvtMTRandomEngine-with-same-seed-as-used-for-gRa.patch
     - 0006-Changed-all-instances-of-gRandom-GetSeed-and-gRandom.patch
+    # EvtGen 3.1 removed EvtGenBase/EvtPatches.hh; not yet upstream
+    - 0007-fix-drop-EvtPatches.hh-include-removed-in-EvtGen-3.1.patch
 
 build:
-  number: 29
+  number: 30
   skip: win
   python:
     skip_pyc_compilation:
